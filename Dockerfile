@@ -61,16 +61,13 @@ ENV VITE_BRAND_NAME=$VITE_BRAND_NAME
 ENV VITE_BRAND_LOGO=$VITE_BRAND_LOGO
 ENV VITE_FOOTER_TEXT=$VITE_FOOTER_TEXT
 
-ARG SITE_URL=https://pdf.arion2000.xyz/
-ENV SITE_URL=$SITE_URL
-
 ARG DISABLE_TOOLS
 ENV DISABLE_TOOLS=$DISABLE_TOOLS
 
 # Public-facing canonical site URL. Defaults to the official site so self-hosters
 # consolidate SEO signals back to bentopdf.com. A custom SITE_URL marks every page
 # noindex unless ALLOW_INDEXING=true is also set.
-ARG SITE_URL=https://www.bentopdf.com
+ARG SITE_URL=https://pdf.arion2000.xyz/
 ENV SITE_URL=$SITE_URL
 ARG ALLOW_INDEXING=false
 ENV ALLOW_INDEXING=$ALLOW_INDEXING
@@ -86,7 +83,7 @@ RUN --mount=type=secret,id=VITE_CORS_PROXY_URL,required=false \
 # Production stage
 FROM quay.io/nginx/nginx-unprivileged:alpine-slim
 
-LABEL org.opencontainers.image.source="https://hub.docker.com/r/arion2000/pdf-tools"
+LABEL org.opencontainers.image.source="https://github.com/2000Arion/bentopdf"
 LABEL org.opencontainers.image.url="https://hub.docker.com/r/arion2000/pdf-tools"
 
 # global arg to local arg
