@@ -84,7 +84,7 @@ RUN --mount=type=secret,id=VITE_CORS_PROXY_URL,required=false \
 FROM quay.io/nginx/nginx-unprivileged:alpine-slim
 
 LABEL org.opencontainers.image.source="https://github.com/2000Arion/bentopdf"
-LABEL org.opencontainers.image.url="https://hub.docker.com/r/arion2000/pdf-tools"
+LABEL org.opencontainers.image.url="https://git.a2data.site/Arion2000/-/packages/container/pdf-tools"
 
 # global arg to local arg
 ARG BASE_URL
